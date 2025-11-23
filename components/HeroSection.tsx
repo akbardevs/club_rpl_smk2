@@ -1,20 +1,42 @@
 'use client'
 
+import Image from 'next/image'
 import FloatingIcons from './FloatingIcons'
 
 export default function HeroSection() {
   return (
-    <section id="home" className="relative min-h-screen gradient-bg grid-pattern overflow-hidden">
+    <section id="home" className="relative min-h-screen gradient-bg overflow-hidden">
+      <div className="absolute inset-0 opacity-10">
+        <Image
+          src="/assets/LooperGroup.svg"
+          alt="Background pattern"
+          fill
+          className="object-cover"
+          priority
+        />
+      </div>
       <FloatingIcons />
 
       <div className="relative z-10 container mx-auto px-4 flex items-center justify-center min-h-screen">
         <div className="text-center">
           <div className="mb-8 flex items-center justify-center gap-8">
-            <div className="w-20 h-20 bg-gradient-to-r from-blue-400 to-purple-600 transform -rotate-12 flex items-center justify-center text-white text-2xl font-bold rounded-lg">
-              &lt;
+            <div className="transform -rotate-12">
+              <Image
+                src="/assets/Frame.svg"
+                alt="Left frame"
+                width={80}
+                height={49}
+                className="w-20 h-auto"
+              />
             </div>
-            <div className="w-20 h-20 bg-gradient-to-r from-purple-600 to-blue-400 transform rotate-12 flex items-center justify-center text-white text-2xl font-bold rounded-lg">
-              &gt;
+            <div className="transform rotate-12">
+              <Image
+                src="/assets/Frame.svg"
+                alt="Right frame"
+                width={80}
+                height={49}
+                className="w-20 h-auto scale-x-[-1]"
+              />
             </div>
           </div>
 
